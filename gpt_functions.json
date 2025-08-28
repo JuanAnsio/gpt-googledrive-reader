@@ -1,0 +1,86 @@
+{
+  "functions": [
+    {
+      "name": "list_google_drive_files",
+      "description": "List files from Google Drive, optionally filtering by folder or search query",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_id": {
+            "type": "string",
+            "description": "Optional folder ID to list files from. If not provided, lists all accessible files."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional search query to filter files by name."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of files to return (default: 50)",
+            "default": 50
+          }
+        }
+      }
+    },
+    {
+      "name": "search_google_drive_files",
+      "description": "Search for files in Google Drive by name and optionally filter by file type",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query to find files by name",
+            "required": true
+          },
+          "file_type": {
+            "type": "string",
+            "description": "Optional file type filter. Options: 'pdf', 'doc', 'txt', 'sheet', 'image'",
+            "enum": ["pdf", "doc", "txt", "sheet", "image"]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of files to return (default: 20)",
+            "default": 20
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "read_google_drive_file",
+      "description": "Read the content of a specific file from Google Drive",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the file to read",
+            "required": true
+          },
+          "max_length": {
+            "type": "integer",
+            "description": "Maximum number of characters to return (default: 10000)",
+            "default": 10000
+          }
+        },
+        "required": ["file_id"]
+      }
+    },
+    {
+      "name": "get_google_drive_file_info",
+      "description": "Get detailed metadata about a specific file in Google Drive",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "description": "The ID of the file to get information about",
+            "required": true
+          }
+        },
+        "required": ["file_id"]
+      }
+    }
+  ]
+}
